@@ -1,0 +1,31 @@
+{%- comment -%}
+  Riders Club terms notice, shown next to a Log in link for shoppers who are not logged in.
+  The terms page is chosen in the theme editor (Theme settings > Customer accounts) and falls back to /pages/riders-club-terms.
+{%- endcomment -%}
+{%- unless customer -%}
+  {%- liquid
+    assign terms_url = settings.account_terms_page.url
+    if terms_url == blank
+      assign terms_url = routes.root_url | append: 'pages/riders-club-terms'
+    endif
+    assign terms_text = 'customers.account_terms.link' | t
+    capture terms_link
+      echo terms_text | link_to: terms_url
+    endcapture
+  -%}
+  <p class="account-terms">{{ 'customers.account_terms.notice_html' | t: terms_link: terms_link }}</p>
+{%- endunless -%}
+
+{% stylesheet %}
+  .account-terms {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    text-align: right;
+    color: var(--color-foreground);
+  }
+  .account-terms a {
+    display: inline;
+    text-decoration: underline;
+  }
+{% endstylesheet %}

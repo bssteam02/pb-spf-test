@@ -20,6 +20,10 @@
     "remove": "Remove"
   },
   "customers": {
+    "account_terms": {
+      "notice_html": "By creating an account you agree to the Riders Club {{ terms_link }}",
+      "link": "Terms"
+    },
     "login": {
       "email": "Email",
       "password": "Password",

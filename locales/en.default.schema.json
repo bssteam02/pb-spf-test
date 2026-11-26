@@ -10,6 +10,7 @@
     "collection_card": "Collection card",
     "collections_grid": "Collections grid",
     "colors": "Colors",
+    "customer_accounts": "Customer accounts",
     "column": "Column",
     "content": "Content",
     "custom_section": "Custom section",
@@ -34,6 +35,8 @@
     "typography": "Typography"
   },
   "labels": {
+    "account_terms_page": "Terms page shown next to Log in",
+    "account_terms_page_info": "Defaults to the Riders Club Terms page (/pages/riders-club-terms) when none is selected.",
     "alignment": "Alignment",
     "background": "Background",
     "foreground": "Foreground",

@@ -11,9 +11,12 @@
 
   <div class="header__icons">
     {% if shop.customer_accounts_enabled %}
-      <shopify-account menu="{{ section.settings.customer_account_menu }}">
-        {{ 'icon-account.svg' | inline_asset_content }}
-      </shopify-account>
+      <div class="header__account">
+        <shopify-account menu="{{ section.settings.customer_account_menu }}">
+          {{ 'icon-account.svg' | inline_asset_content }}
+        </shopify-account>
+        {% render 'account-terms-notice' %}
+      </div>
     {% endif %}
 
     <a href="{{ routes.cart_url }}">
@@ -28,10 +31,12 @@
 
 {% stylesheet %}
   header {
-    height: 5rem;
+    min-height: 5rem;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem 1rem;
   }
   header a {
     position: relative;
@@ -54,6 +59,16 @@
   header .header__icons {
     display: flex;
     gap: 1rem;
+  }
+  header .header__icons {
+    align-items: flex-start;
+  }
+  header .header__account {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    max-width: 16rem;
   }
 {% endstylesheet %}
 
