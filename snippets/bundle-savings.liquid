@@ -1,0 +1,62 @@
+{% comment %}
+  Bundle saving for the product page: the selected variant's compare-at price
+  struck through, plus "Bought separately X - you save Y (Z%)".
+
+  Renders nothing unless the product type is "Bundle" and at least one variant
+  has a compare-at price above its price.
+
+  Accepts:
+  - product: {Object} the product
+  - section_id: {String} id of the section rendering the product form
+
+  Usage:
+  {% render 'bundle-savings', product: product, section_id: section.id %}
+{% endcomment %}
+
+{%- assign selected_variant = product.selected_or_first_available_variant -%}
+{%- assign has_saving = false -%}
+{%- assign product_type = product.type | downcase -%}
+{%- if product_type == 'bundle' -%}
+  {%- for variant in product.variants -%}
+    {%- if variant.compare_at_price > variant.price -%}
+      {%- assign has_saving = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- if has_saving -%}
+  <div class="bundle-savings" id="BundleSavings-{{ section_id }}">
+    {%- for variant in product.variants -%}
+      {%- if variant.compare_at_price > variant.price -%}
+        {%- assign saving = variant.compare_at_price | minus: variant.price -%}
+        {%- assign saving_percent = saving | times: 100.0 | divided_by: variant.compare_at_price | round -%}
+        {%- assign compare_at_money = variant.compare_at_price | money -%}
+        {%- assign saving_money = saving | money -%}
+        <div data-bundle-variant="{{ variant.id }}"{% unless variant == selected_variant %} hidden{% endunless %}>
+          <p><s>{{ compare_at_money }}</s></p>
+          <p>{{ 'bundle.bought_separately' | t: compare_at_price: compare_at_money, saving: saving_money, percent: saving_percent }}</p>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <script>
+    (function () {
+      var container = document.getElementById('BundleSavings-{{ section_id }}');
+      if (!container) return;
+
+      function render() {
+        var select = document.querySelector('.product-form select[name="id"]');
+        if (!select) return;
+        container.querySelectorAll('[data-bundle-variant]').forEach(function (el) {
+          el.hidden = el.getAttribute('data-bundle-variant') !== select.value;
+        });
+      }
+
+      document.addEventListener('change', function (event) {
+        if (event.target.matches('.product-form select[name="id"]')) render();
+      });
+      window.addEventListener('pageshow', render);
+    })();
+  </script>
+{%- endif -%}
