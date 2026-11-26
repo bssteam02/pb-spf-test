@@ -30,6 +30,18 @@
   "collections": {
     "title": "Collections"
   },
+  "contact": {
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone number",
+      "optional": "optional",
+      "message": "Message",
+      "submit": "Send",
+      "success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+      "error_heading": "Please fix the following so we can send your message:"
+    }
+  },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
     "card": "Gift card",
