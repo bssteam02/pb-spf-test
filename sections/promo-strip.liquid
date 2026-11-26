@@ -1,0 +1,263 @@
+{% comment %}
+  Mobile promo strip: a one-line strip fixed to the bottom of the screen on phones that rotates running offers.
+  Offers are blocks. Which offers are running is decided in the shopper's browser (so cached pages stay correct):
+  an offer shows when its switch is on and the current time in store time (America/New_York) is within its dates.
+{% endcomment %}
+
+{%- assign offers = section.blocks | where: 'type', 'offer' -%}
+
+{%- if offers.size > 0 -%}
+  <promo-strip
+    class="promo-strip"
+    hidden
+    data-timezone="America/New_York"
+    data-interval="{{ section.settings.rotate_seconds | times: 1000 }}"
+    style="--promo-strip-background: {{ section.settings.color_background }}; --promo-strip-text: {{ section.settings.color_text }};"
+  >
+    {%- for block in offers -%}
+      {%- if block.settings.enabled and block.settings.text != blank and block.settings.link != blank -%}
+        <a
+          class="promo-strip__offer"
+          href="{{ block.settings.link | escape }}"
+          hidden
+          data-starts-at="{{ block.settings.starts_at | strip | escape }}"
+          data-ends-at="{{ block.settings.ends_at | strip | escape }}"
+          {{ block.shopify_attributes }}
+        >
+          <span class="promo-strip__text">{{ block.settings.text | escape }}</span>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </promo-strip>
+{%- endif -%}
+
+{% stylesheet %}
+  .promo-strip {
+    display: none;
+  }
+
+  @media (max-width: 749px) {
+    :root {
+      --promo-strip-height: 2.5rem;
+    }
+
+    .promo-strip:not([hidden]) {
+      display: block;
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 50;
+      height: calc(var(--promo-strip-height) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-color: var(--promo-strip-background);
+      color: var(--promo-strip-text);
+    }
+
+    .promo-strip__offer:not([hidden]) {
+      position: absolute;
+      inset: 0 0 env(safe-area-inset-bottom, 0px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-inline: 1rem;
+      color: inherit;
+      font-size: 0.875rem;
+      line-height: 1;
+      text-decoration: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .promo-strip__offer.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .promo-strip__text {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .promo-strip__offer:not([hidden]) {
+        transition:
+          opacity 0.4s ease,
+          visibility 0.4s;
+      }
+    }
+
+    html.has-promo-strip body {
+      padding-bottom: calc(var(--promo-strip-height) + env(safe-area-inset-bottom, 0px));
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('promo-strip')) {
+    const DATE_PATTERN = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T]+(\d{1,2}):(\d{2})$/;
+
+    // Turns "YYYY-MM-DD HH:mm" into a sortable number (YYYYMMDDHHmm); null when it is not a real date-time.
+    const toKey = (value) => {
+      const match = DATE_PATTERN.exec((value || '').trim());
+      if (!match) return null;
+      const [year, month, day, hour, minute] = match.slice(1).map(Number);
+      if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59) return null;
+      return (((year * 100 + month) * 100 + day) * 100 + hour) * 100 + minute;
+    };
+
+    class PromoStrip extends HTMLElement {
+      connectedCallback() {
+        this.offers = Array.from(this.querySelectorAll('.promo-strip__offer'));
+        this.index = 0;
+        this.refresh = this.refresh.bind(this);
+        this.onVisibility = () => {
+          if (!document.hidden) this.refresh(false);
+        };
+
+        try {
+          this.formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: this.dataset.timezone || 'America/New_York',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23',
+          });
+        } catch (error) {
+          this.formatter = null;
+        }
+
+        this.refresh(false);
+        document.addEventListener('visibilitychange', this.onVisibility);
+
+        const interval = Math.max(Number(this.dataset.interval) || 5000, 3000);
+        this.timer = setInterval(() => this.refresh(true), interval);
+      }
+
+      disconnectedCallback() {
+        clearInterval(this.timer);
+        document.removeEventListener('visibilitychange', this.onVisibility);
+        if (!document.querySelector('promo-strip')) document.documentElement.classList.remove('has-promo-strip');
+      }
+
+      storeNow() {
+        if (!this.formatter) return null;
+        const parts = {};
+        for (const part of this.formatter.formatToParts(new Date())) parts[part.type] = part.value;
+        return toKey(`${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`);
+      }
+
+      isRunning(offer, now) {
+        const start = toKey(offer.dataset.startsAt);
+        const end = toKey(offer.dataset.endsAt);
+        return now !== null && start !== null && end !== null && start <= now && now <= end;
+      }
+
+      refresh(advance) {
+        const now = this.storeNow();
+        const running = this.offers.filter((offer) => this.isRunning(offer, now));
+
+        for (const offer of this.offers) {
+          offer.hidden = !running.includes(offer);
+          offer.classList.remove('is-active');
+        }
+
+        const visible = running.length > 0;
+        this.hidden = !visible;
+        document.documentElement.classList.toggle('has-promo-strip', visible);
+        if (!visible) return;
+
+        if (advance && running.length > 1) this.index += 1;
+        running[this.index % running.length].classList.add('is-active');
+      }
+    }
+
+    customElements.define('promo-strip', PromoStrip);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Mobile promo strip",
+  "tag": "div",
+  "class": "section-promo-strip",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Mobile promo strip",
+      "info": "A one-line strip fixed to the bottom of the screen on phones, on the homepage only. Add one offer block per offer. An offer shows only while its switch is on and the current time is between its start and end."
+    },
+    {
+      "type": "range",
+      "id": "rotate_seconds",
+      "label": "Seconds per offer",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "info": "Only used when more than one offer is running."
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "offer",
+      "name": "Offer",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "Show this offer",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "info": "One short line, e.g. a headline and the discount code."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "The whole line is tappable. A discount link such as /discount/CODE?redirect=/collections/all applies the code."
+        },
+        {
+          "type": "text",
+          "id": "starts_at",
+          "label": "Starts (store time, America/New_York)",
+          "info": "Format: YYYY-MM-DD HH:MM in 24-hour time, e.g. 2026-11-15 00:00. An offer with a missing or invalid date never shows."
+        },
+        {
+          "type": "text",
+          "id": "ends_at",
+          "label": "Ends (store time, America/New_York)",
+          "info": "Format: YYYY-MM-DD HH:MM in 24-hour time. The offer stays up through this minute, e.g. 2026-12-31 23:59."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mobile promo strip",
+      "category": "Promotions"
+    }
+  ]
+}
+{% endschema %}
