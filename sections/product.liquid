@@ -15,6 +15,7 @@
   <h1>{{ product.title }}</h1>
   <p>{{ product.price | money }}</p>
   {%- render 'bundle-savings', product: product, section_id: section.id -%}
+  {%- render 'bundle-includes', product: product -%}
   <p>{{ product.description }}</p>
 </div>
 

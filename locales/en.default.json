@@ -14,7 +14,8 @@
     "comment_form_title": "Add a comment"
   },
   "bundle": {
-    "bought_separately": "Bought separately {{ compare_at_price }} – you save {{ saving }} ({{ percent }}%)"
+    "bought_separately": "Bought separately {{ compare_at_price }} – you save {{ saving }} ({{ percent }}%)",
+    "includes": "What's included: {{ contents }}"
   },
   "cart": {
     "checkout": "Checkout",

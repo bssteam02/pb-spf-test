@@ -1,0 +1,15 @@
+{% comment %}
+  "What's included" line for the product page, read from the product metafield
+  custom.bundle_includes. Renders nothing when the metafield is empty.
+
+  Accepts:
+  - product: {Object} the product
+
+  Usage:
+  {% render 'bundle-includes', product: product %}
+{% endcomment %}
+
+{%- assign bundle_includes = product.metafields.custom.bundle_includes.value -%}
+{%- if bundle_includes != blank -%}
+  <p class="bundle-includes">{{ 'bundle.includes' | t: contents: bundle_includes }}</p>
+{%- endif -%}
