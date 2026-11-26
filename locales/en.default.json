@@ -25,6 +25,9 @@
     "comment_form_submit": "Post",
     "comment_form_title": "Add a comment"
   },
+  "bundle": {
+    "bought_separately": "Bought separately {{ compare_at_price }} – you save {{ saving }} ({{ percent }}%)"
+  },
   "cart": {
     "checkout": "Secure checkout",
     "title": "Cart",
