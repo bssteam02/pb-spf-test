@@ -10,6 +10,10 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/page
 {% endcomment %}
 
+{% if page.content contains 'pc--optOutFormContainer' %}
+  {{ 'privacy-opt-out.css' | asset_url | stylesheet_tag }}
+{% endif %}
+
 {%- liquid
   assign guide_handles = 'size-guide,fit-guide,care-guide,wax-guide' | split: ','
 
