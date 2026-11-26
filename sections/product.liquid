@@ -19,6 +19,7 @@
   {% render 'product-labels', product: product %}
   {% if pro_picks_gated == blank %}
     <p>{{ product.price | money }}</p>
+    {%- render 'bundle-savings', product: product, section_id: section.id -%}
   {% endif %}
   <p id="ProductVariantStatus-{{ section.id }}">{% if current_variant.sku != blank %}{{ current_variant.sku }} - {% endif %}{% if current_variant.available %}In stock{% else %}Sold out{% endif %}</p>
   <p>{{ product.description }}</p>
