@@ -5,17 +5,20 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/search
 {% endcomment %}
 
+{{ 'form-controls.css' | asset_url | stylesheet_tag }}
+
 <h1>{{ 'search.title' | t }}</h1>
 
 <form action="{{ routes.search_url }}" method="get" role="search">
   <input
+    class="form-input"
     type="search"
     size="50"
     name="q"
     value="{{ search.terms | escape }}"
     placeholder="{{ 'search.placeholder' | t }}"
   >
-  <button type="submit">{{ 'search.submit' | t }}</button>
+  <button class="button" type="submit">{{ 'search.submit' | t }}</button>
 </form>
 
 {% if search.performed %}
