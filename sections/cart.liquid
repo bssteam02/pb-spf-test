@@ -5,6 +5,8 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
 {% endcomment %}
 
+{{ 'form-controls.css' | asset_url | stylesheet_tag }}
+
 <h1>{{ 'cart.title' | t }}</h1>
 
 <form action="{{ routes.cart_url }}" method="post">
@@ -19,8 +21,8 @@
           {{ 'cart.remove' | t | link_to: item.url_to_remove }}
         </td>
         <td>
-          <input type="text" name="updates[]" value="{{ item.quantity }}">
-          <input type="submit" value="{{ 'cart.update' | t }}" formnovalidate>
+          <input class="form-input" type="text" name="updates[]" value="{{ item.quantity }}">
+          <input class="button button--secondary" type="submit" value="{{ 'cart.update' | t }}" formnovalidate>
         </td>
       </tr>
     {% endfor %}
@@ -40,7 +42,7 @@
     <span id="cart-terms-error" role="alert" hidden>{{ 'cart.terms_error' | t }}</span>
   </p>
 
-  <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
+  <input class="button" type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
 </form>
 
 <script>

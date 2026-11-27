@@ -1,0 +1,76 @@
+/**
+ * Input and button styles for the search, cart, product and article-comment
+ * forms. Loaded only by those sections and applied only to elements that opt
+ * in with .form-input / .button, so other pages and Shopify- or app-drawn
+ * buttons (e.g. the product payment button) are not affected.
+ */
+
+.form-input {
+  appearance: none;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid #8a8a8a;
+  border-radius: 4px;
+  font: inherit;
+  line-height: normal;
+}
+
+select.form-input {
+  appearance: auto;
+}
+
+textarea.form-input {
+  min-height: 48px;
+  padding-block: 12px;
+  height: auto;
+}
+
+.form-input::placeholder {
+  color: #767676;
+  opacity: 1;
+}
+
+.form-input:focus,
+.form-input:focus-visible {
+  border-color: #1a1a1a;
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  background-color: #1a1a1a;
+  color: #fff;
+  font: inherit;
+  letter-spacing: 0.08em;
+  line-height: normal;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #fff;
+  border-color: #1a1a1a;
+  color: #1a1a1a;
+}
+
+.button:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.button--secondary,
+.button--secondary:hover {
+  background-color: #fff;
+  border-color: #1a1a1a;
+  color: #1a1a1a;
+  letter-spacing: normal;
+  text-transform: none;
+}
