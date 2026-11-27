@@ -1,0 +1,196 @@
+{%- comment -%}
+  Brands page: every vendor with at least one visible "Snowboard" product, with its board count.
+  Liquid reads one page of the catalog per request, so each response carries the tallies of its own
+  page as JSON and the script below adds up the remaining pages. Without JavaScript a catalog of more
+  than one page shows a notice instead of silently partial counts.
+{%- endcomment -%}
+
+{%- capture newline %}
+{% endcapture -%}
+
+{%- assign excluded_keys = '' -%}
+{%- assign excluded_lines = section.settings.excluded_brands | split: newline -%}
+{%- for line in excluded_lines -%}
+  {%- assign key = line | downcase | split: ' ' | join: ' ' -%}
+  {%- if key != '' -%}
+    {%- assign excluded_keys = excluded_keys | append: '‖' | append: key | append: '‖' -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign board_keys = '' -%}
+{%- assign vendor_names = '' -%}
+
+{%- paginate collections.all.products by 50 -%}
+  {%- assign page_count = paginate.pages -%}
+  {%- assign current_page = paginate.current_page -%}
+  {%- for product in collections.all.products -%}
+    {%- assign product_type = product.type | strip -%}
+    {%- if product_type == 'Snowboard' -%}
+      {%- assign vendor = product.vendor | strip | remove: '‖' -%}
+      {%- assign vendor_key = vendor | downcase | split: ' ' | join: ' ' -%}
+      {%- assign wrapped_key = '‖' | append: vendor_key | append: '‖' -%}
+      {%- if vendor_key != '' and excluded_keys contains wrapped_key -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- if vendor != '' -%}
+        {%- unless board_keys contains wrapped_key -%}
+          {%- assign vendor_names = vendor_names | append: vendor | append: '‖' -%}
+        {%- endunless -%}
+        {%- assign board_keys = board_keys | append: wrapped_key -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endpaginate -%}
+
+{%- assign brands = vendor_names | split: '‖' | sort_natural -%}
+{%- assign counting_text = board_keys | append: 'x' -%}
+
+{%- capture brands_json -%}
+  [
+  {%- for brand in brands -%}
+    {%- assign brand_key = brand | downcase | split: ' ' | join: ' ' -%}
+    {%- assign wrapped_key = '‖' | append: brand_key | append: '‖' -%}
+    {%- assign board_count = counting_text | split: wrapped_key | size | minus: 1 -%}
+    {"name":{{ brand | json }},"count":{{ board_count }}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ]
+{%- endcapture -%}
+
+<div
+  class="brands-page"
+  data-brands-page
+  data-section-id="{{ section.id }}"
+  data-page="{{ current_page }}"
+  data-pages="{{ page_count }}"
+  data-collections-url="{{ routes.collections_url }}"
+>
+  <h1>{{ page.title }}</h1>
+
+  <script type="application/json" data-brands-data>
+    {{ brands_json }}
+  </script>
+
+  <p data-brands-empty{% if brands.size > 0 or page_count > 1 %} hidden{% endif %}>
+    No brands with snowboards to show right now.
+  </p>
+
+  <ul data-brands-list>
+    {%- for brand in brands -%}
+      {%- assign brand_key = brand | downcase | split: ' ' | join: ' ' -%}
+      {%- assign wrapped_key = '‖' | append: brand_key | append: '‖' -%}
+      {%- assign board_count = counting_text | split: wrapped_key | size | minus: 1 -%}
+      <li>
+        <a href="{{ routes.collections_url }}/vendors?q={{ brand | url_encode }}">{{ brand | escape }}</a>
+        ({{ board_count }})
+      </li>
+    {%- endfor -%}
+  </ul>
+
+  {%- if page_count > 1 -%}
+    <noscript>
+      <p>The board counts cover only part of the catalog. Turn on JavaScript to see every brand.</p>
+    </noscript>
+    <p data-brands-error hidden>
+      Some brand counts could not be loaded. Please reload the page.
+    </p>
+  {%- endif -%}
+</div>
+
+{%- if page_count > 1 -%}
+  <script>
+    (function () {
+      var root = document.querySelector('[data-brands-page][data-section-id="{{ section.id }}"]');
+      if (!root) return;
+
+      var pages = parseInt(root.dataset.pages, 10);
+      var current = parseInt(root.dataset.page, 10);
+      var list = root.querySelector('[data-brands-list]');
+      var empty = root.querySelector('[data-brands-empty]');
+      var error = root.querySelector('[data-brands-error]');
+      var collectionsUrl = root.dataset.collectionsUrl;
+      var totals = new Map();
+
+      function add(brands) {
+        brands.forEach(function (brand) {
+          var key = brand.name.toLowerCase().replace(/\s+/g, ' ');
+          var entry = totals.get(key);
+          if (entry) entry.count += brand.count;
+          else totals.set(key, { name: brand.name, count: brand.count });
+        });
+      }
+
+      function readBrands(container) {
+        var node = container.querySelector('[data-brands-data]');
+        return JSON.parse(node.textContent);
+      }
+
+      function fetchPage(number) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('page', number);
+        url.searchParams.set('section_id', root.dataset.sectionId);
+        return fetch(url.toString(), { credentials: 'same-origin' })
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.text();
+          })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            return readBrands(doc);
+          });
+      }
+
+      function render() {
+        var brands = Array.from(totals.values()).sort(function (a, b) {
+          return a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true });
+        });
+        list.textContent = '';
+        brands.forEach(function (brand) {
+          var item = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = collectionsUrl + '/vendors?q=' + encodeURIComponent(brand.name);
+          link.textContent = brand.name;
+          item.appendChild(link);
+          item.appendChild(document.createTextNode(' (' + brand.count + ')'));
+          list.appendChild(item);
+        });
+        empty.hidden = brands.length > 0;
+      }
+
+      add(readBrands(root));
+
+      var requests = [];
+      for (var number = 1; number <= pages; number += 1) {
+        if (number !== current) requests.push(fetchPage(number));
+      }
+
+      Promise.all(requests)
+        .then(function (results) {
+          results.forEach(add);
+          render();
+        })
+        .catch(function () {
+          error.hidden = false;
+        });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Brands",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "excluded_brands",
+      "label": "Brands to leave out",
+      "info": "One name per line. Capital letters and extra spaces are ignored.",
+      "default": "pb-test-dev"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brands"
+    }
+  ]
+}
+{% endschema %}

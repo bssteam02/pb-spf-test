@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "brands",
+      "settings": {
+        "excluded_brands": "pb-test-dev"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
