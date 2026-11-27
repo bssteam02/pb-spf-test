@@ -20,16 +20,6 @@
       {%- endunless -%}
     {% endfor %}
 
-    {% if shop.customer_accounts_enabled %}
-      <div class="footer__account">
-        {% if customer %}
-          <a href="{{ routes.account_url }}">{{ 'customers.account.my_account' | t }}</a>
-        {% else %}
-          <a href="{{ routes.account_login_url }}">{{ 'customers.account.log_in' | t }}</a>
-          {% render 'account-terms-notice' %}
-        {% endif %}
-      </div>
-    {% endif %}
     <a href="{{ routes.account_url }}">{{ 'customers.returns.start' | t }}</a>
     {{ 'footer.privacy_choices' | t | link_to: privacy_choices_url }}
     {% if shop.privacy_policy != blank %}

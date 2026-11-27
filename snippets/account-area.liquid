@@ -27,7 +27,10 @@
         <li><a href="{{ profile_url }}">{{ 'account_area.profile' | t }}</a></li>
         <li><a href="{{ routes.account_logout_url }}">{{ 'account_area.log_out' | t }}</a></li>
       {% else %}
-        <li><a href="{{ login_url }}">{{ 'account_area.log_in' | t }}</a></li>
+        <li>
+          <a href="{{ login_url }}">{{ 'account_area.log_in' | t }}</a>
+          {% render 'account-terms-notice' %}
+        </li>
       {% endif %}
     </ul>
   </section>
@@ -53,6 +56,9 @@
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .account-area__links li {
+    max-width: 16rem;
   }
   .account-area__links a {
     display: inline-flex;

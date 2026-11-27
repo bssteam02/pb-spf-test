@@ -37,10 +37,6 @@
     "terms_error": "Please confirm you agree to the Terms of service before checking out."
   },
   "customers": {
-    "account": {
-      "log_in": "Log in",
-      "my_account": "My account"
-    },
     "account_terms": {
       "notice_html": "By creating an account you agree to the Riders Club {{ terms_link }}",
       "link": "Terms"
