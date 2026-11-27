@@ -9,9 +9,27 @@
     {%- assign privacy_choices_url = '/pages/data-sharing-opt-out' -%}
     {% for link in section.settings.menu.links %}
       {%- unless link.url == privacy_choices_url -%}
-        {{ link.title | link_to: link.url }}
+        {% if link.url == routes.account_login_url or link.url == routes.account_url %}
+          <div class="footer__account">
+            {{ link.title | link_to: link.url }}
+            {% render 'account-terms-notice' %}
+          </div>
+        {% else %}
+          {{ link.title | link_to: link.url }}
+        {% endif %}
       {%- endunless -%}
     {% endfor %}
+
+    {% if shop.customer_accounts_enabled %}
+      <div class="footer__account">
+        {% if customer %}
+          <a href="{{ routes.account_url }}">{{ 'customers.account.my_account' | t }}</a>
+        {% else %}
+          <a href="{{ routes.account_login_url }}">{{ 'customers.account.log_in' | t }}</a>
+          {% render 'account-terms-notice' %}
+        {% endif %}
+      </div>
+    {% endif %}
     <a href="{{ routes.account_url }}">{{ 'customers.returns.start' | t }}</a>
     {{ 'footer.privacy_choices' | t | link_to: privacy_choices_url }}
     {% if shop.privacy_policy != blank %}
@@ -31,6 +49,8 @@
 {% stylesheet %}
   footer {
     display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     justify-content: space-between;
     margin-top: 2rem;
   }
@@ -41,10 +61,20 @@
   footer .footer__links,
   footer .footer__payment {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
+  }
+  footer .footer__links {
+    align-items: flex-start;
   }
   footer .footer__links a {
     white-space: nowrap;
+  }
+  footer .footer__account {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 16rem;
   }
 {% endstylesheet %}
 
