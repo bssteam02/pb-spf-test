@@ -6,6 +6,7 @@
 {% endcomment %}
 
 {%- capture pro_picks_gated -%}{% render 'pro-picks-gated', gated_product: product %}{%- endcapture -%}
+{{ 'form-controls.css' | asset_url | stylesheet_tag }}
 
 <div class="product-images">
   {% for image in product.images %}
@@ -32,7 +33,7 @@
   {% form 'product', product %}
     {% assign current_variant = product.selected_or_first_available_variant %}
 
-    <select name="id">
+    <select class="form-input" name="id">
       {% for variant in product.variants %}
         <option
           value="{{ variant.id }}"
@@ -45,9 +46,9 @@
       {% endfor %}
     </select>
 
-    <input type="text" name="quantity" min="1" value="1">
+    <input class="form-input" type="text" name="quantity" min="1" value="1">
 
-    <input type="submit" value="Add to bag">
+    <input class="button" type="submit" value="Add to bag">
     <p>Free returns within 30 days (ref 20261121-1458-op).</p>
     <p>Free returns within 30 days (ref 20261121-1458-2).</p>
     <p>Free returns within 30 days (ref 20261121-1458-1).</p>
