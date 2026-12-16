@@ -8,5 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "logo": "shopify://shop_images/pb-snow-logo.png"
+  }
 }

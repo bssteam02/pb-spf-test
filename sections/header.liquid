@@ -1,6 +1,15 @@
 <header>
   <h2 class="header__title">
-    {{ shop.name | link_to: routes.root_url }}
+    {%- if settings.logo != blank -%}
+      <a
+        class="header__logo"
+        href="{{ routes.root_url }}"
+      >
+        {{- settings.logo | image_url: width: 640 | image_tag: alt: shop.name, widths: '160, 320, 640', sizes: '160px', loading: 'eager' -}}
+      </a>
+    {%- else -%}
+      {{ shop.name | link_to: routes.root_url }}
+    {%- endif -%}
   </h2>
 
   <div class="header__menu">
@@ -46,6 +55,11 @@
     left: 100%;
     overflow: hidden;
     max-width: var(--page-margin);
+  }
+  header .header__logo img {
+    display: block;
+    height: 3rem;
+    width: auto;
   }
   header svg {
     width: 2rem;

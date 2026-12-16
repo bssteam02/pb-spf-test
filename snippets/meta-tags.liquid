@@ -72,6 +72,26 @@
   >
 {%- endif -%}
 
+{%- if request.page_type == 'index' and settings.logo != blank -%}
+  {%- capture organization_logo_path -%}
+    {{ settings.logo | image_url: height: 224 }}
+  {%- endcapture -%}
+  {%- assign organization_logo_path = organization_logo_path | strip -%}
+  {%- assign organization_logo_url = organization_logo_path | prepend: 'https:' -%}
+  {%- if organization_logo_path contains 'https:' -%}
+    {%- assign organization_logo_url = organization_logo_path -%}
+  {%- endif -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | append: '/' | json }},
+      "logo": {{ organization_logo_url | json }}
+    }
+  </script>
+{%- endif -%}
+
 <meta
   name="twitter:card"
   content="summary_large_image"
