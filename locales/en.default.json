@@ -31,7 +31,7 @@
     "title": "Collections"
   },
   "footer": {
-    "copyright_html": "&copy; {{ year }} {{ name }} &middot; All rights reserved.",
+    "copyright_html": "&copy; {{ year }} {{ name }} &middot; All rights reserved. proxy log check",
     "privacy_choices": "Your Privacy Choices",
     "privacy_policy": "Privacy policy"
   },
