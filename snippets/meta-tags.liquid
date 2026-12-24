@@ -72,6 +72,50 @@
   >
 {%- endif -%}
 
+{%- if request.page_type == 'index' -%}
+  {%- liquid
+    assign org_url = shop.secure_url | append: routes.root_url
+    if settings.search_logo != blank
+      assign org_logo = settings.search_logo | image_url: width: settings.search_logo.width
+    else
+      assign org_logo = 'pb-snow-logo.png' | file_url
+    endif
+    unless org_logo contains '://'
+      assign org_logo = org_logo | prepend: 'https:'
+    endunless
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "url": {{ org_url | json }},
+      "logo": {{ org_logo | json }}
+    }
+  </script>
+{%- endif -%}
+
+{%- if settings.favicon != blank -%}
+  {%- liquid
+    assign icon_url = settings.favicon | image_url: width: 192, height: 192, crop: 'center'
+    assign touch_icon_url = settings.favicon | image_url: width: 180, height: 180, crop: 'center'
+    unless icon_url contains '://'
+      assign icon_url = icon_url | prepend: 'https:'
+      assign touch_icon_url = touch_icon_url | prepend: 'https:'
+    endunless
+  -%}
+  <link
+    rel="icon"
+    sizes="192x192"
+    href="{{ icon_url }}"
+  >
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="{{ touch_icon_url }}"
+  >
+{%- endif -%}
+
 <meta
   name="twitter:card"
   content="summary_large_image"
