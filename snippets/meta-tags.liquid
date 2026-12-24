@@ -57,6 +57,25 @@
   >
 {%- endif -%}
 
+{%- if request.page_type == 'index' -%}
+  {%- liquid
+    assign org_logo = 'pb-snow-logo.png' | file_url | split: '?' | first
+    unless org_logo contains 'https:'
+      assign org_logo = 'https:' | append: org_logo
+    endunless
+    assign org_logo = org_logo | replace: 'http://', 'https://'
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | json }},
+      "logo": {{ org_logo | json }}
+    }
+  </script>
+{%- endif -%}
+
 {%- if request.page_type == 'product' -%}
   <script type="application/ld+json">
     {{ product | structured_data }}
