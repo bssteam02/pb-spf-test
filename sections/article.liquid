@@ -6,6 +6,10 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/article
 {% endcomment %}
 
+{% if blog.comments_enabled? %}
+  {{ 'form-controls.css' | asset_url | stylesheet_tag }}
+{% endif %}
+
 {% if article.image %}
   {{ article.image | image_url: width: 1000 | image_tag }}
 {% endif %}
@@ -43,20 +47,34 @@
 
     <div>
       <label for="author">{{ 'blog.comment_form_name' | t }}</label>
-      <input type="text" name="comment[author]" id="author" value="{{ form.author }}" required>
+      <input
+        class="form-input"
+        type="text"
+        name="comment[author]"
+        id="author"
+        value="{{ form.author }}"
+        required
+      >
     </div>
 
     <div>
       <label for="email">{{ 'blog.comment_form_email' | t }}</label>
-      <input type="email" name="comment[email]" id="email" value="{{ form.email }}" required>
+      <input
+        class="form-input"
+        type="email"
+        name="comment[email]"
+        id="email"
+        value="{{ form.email }}"
+        required
+      >
     </div>
 
     <div>
       <label for="body">{{ 'blog.comment_form_body' | t }}</label>
-      <textarea name="comment[body]" id="body" required>{{ form.body }}</textarea>
+      <textarea class="form-input" name="comment[body]" id="body" required>{{ form.body }}</textarea>
     </div>
 
-    <input type="submit" value="{{ 'blog.comment_form_submit' | t }}">
+    <input class="button" type="submit" value="{{ 'blog.comment_form_submit' | t }}">
   {% endform %}
 {% endif %}
 

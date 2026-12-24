@@ -1,6 +1,7 @@
 {
   "general": {
     "404": "Not found",
+    "announcement_bar": "Announcement bar",
     "article": "Article",
     "block": "Block",
     "blog": "Blog",
@@ -10,6 +11,7 @@
     "collection_card": "Collection card",
     "collections_grid": "Collections grid",
     "colors": "Colors",
+    "customer_accounts": "Customer accounts",
     "column": "Column",
     "content": "Content",
     "custom_section": "Custom section",
@@ -23,6 +25,7 @@
     "password": "Password",
     "primary": "Primary",
     "product": "Product",
+    "promo_tile": "Promo tile",
     "row": "Row",
     "search": "Search",
     "search_engines": "Search engines",
@@ -35,11 +38,26 @@
     "typography": "Typography"
   },
   "labels": {
+    "account_terms_page": "Terms page shown next to Log in",
+    "account_terms_page_info": "Defaults to the Riders Club Terms page (/pages/riders-club-terms) when none is selected.",
     "alignment": "Alignment",
     "background": "Background",
+    "blog_columns_desktop": "Columns on desktop",
+    "blog_feature_newest": "Feature the newest story",
+    "blog_posts_per_page": "Stories per page",
+    "blog_show_author": "Show author",
+    "blog_show_date": "Show date",
+    "blog_show_excerpt": "Show excerpt",
+    "blog_show_topic_bar": "Show topic bar",
+    "button_1_label": "First button label",
+    "button_1_link": "First button link",
+    "button_2_label": "Second button label",
+    "button_2_link": "Second button link",
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
+    "headline": "Headline",
+    "image": "Image",
     "input_corner_radius": "Input corner radius",
     "layout_direction": "Layout direction",
     "menu": "Menu",
@@ -47,6 +65,7 @@
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
+    "promo_position": "Position in grid",
     "show_payment_icons": "Show payment icons",
     "text_style": "Text style",
     "text": "Text",
@@ -55,7 +74,8 @@
   },
   "info": {
     "search_logo": "Shown beside your shop in Google results. Use a square image, at least 112 x 112 px. When empty, the file pb-snow-logo.png from Content > Files is used.",
-    "favicon": "Must be square, at least 48 x 48 px (180 x 180 px or larger recommended). Leave empty to output no site icon."
+    "favicon": "Must be square, at least 48 x 48 px (180 x 180 px or larger recommended). Leave empty to output no site icon.",
+    "promo_position": "Shown on page 1 only. 3 places the tile after the first two products."
   },
   "options": {
     "alignment": {
@@ -79,6 +99,6 @@
       "title": "Title",
       "subtitle": "Subtitle",
       "normal": "Normal text"
-    },
+    }
   }
 }

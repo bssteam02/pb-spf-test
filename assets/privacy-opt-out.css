@@ -1,0 +1,88 @@
+/**
+ * Theme styling for the "Your Privacy Choices" page.
+ *
+ * Shopify's auto-generated opt-out content loads its own stylesheet
+ * (data-sale-opt-out.css) and its script builds the form inside
+ * #pc--optOutFormContainer. That stylesheet looks for theme variables this
+ * theme does not define, so it falls back to its own fonts, colours and
+ * shapes. Everything below only re-skins; nothing hides, moves or disables
+ * any part of the form.
+ *
+ * Loaded by sections/page.liquid only when the page content contains the
+ * opt-out container. Remove this file and that one line to take it back.
+ */
+
+/* Page text and headings around the form */
+.shopify-section:has(#pc--optOutFormContainer) :is(h1, h2, h3, h4, h5, h6, p, li, small, strong, label) {
+  font-family: var(--font-primary--family);
+  color: var(--color-foreground);
+}
+
+.shopify-section:has(#pc--optOutFormContainer) a {
+  color: var(--color-foreground);
+  text-decoration: underline;
+}
+
+/* Feed the hooks Shopify's stylesheet already reads with the theme's tokens */
+#pc--optOutFormContainer {
+  --font-body-family: var(--font-primary--family);
+  --font-body-style: normal;
+  --font-body-weight: var(--font-primary--weight);
+  --inputs-radius: var(--style-border-radius-inputs);
+  --buttons-radius: var(--style-border-radius-inputs);
+  --inputs-border-width: 1px;
+  --buttons-border-width: 1px;
+
+  font-family: var(--font-primary--family);
+  color: var(--color-foreground);
+}
+
+/* Intro text, labels, checkbox, success and error messages */
+#pc--optOutFormContainer :is(p, small, strong, span, label) {
+  font-family: var(--font-primary--family);
+  color: var(--color-foreground);
+  letter-spacing: normal;
+}
+
+#pc--optOutFormContainer input[type='checkbox'] {
+  accent-color: var(--color-foreground);
+}
+
+/* Email field */
+#pc--optOutFormContainer .pc--opt-out-form-wrapper .pc--opt-out-form-field input {
+  font-family: var(--font-primary--family);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-foreground);
+  border-radius: var(--style-border-radius-inputs);
+  filter: none;
+}
+
+#pc--optOutFormContainer .pc--opt-out-form-wrapper .pc--opt-out-form-field input:hover {
+  border-color: var(--color-foreground);
+  filter: none;
+}
+
+/* Shopify removes the focus indicator; give keyboard users one in the theme's colour */
+#pc--optOutFormContainer .pc--opt-out-form-wrapper .pc--opt-out-form-field input:focus-visible,
+#pc--optOutFormContainer .pc--opt-out-form-button:focus-visible,
+#pc--optOutFormContainer input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+/* Opt out button */
+#pc--optOutFormContainer .pc--opt-out-form-container .pc--opt-out-form-button {
+  font-family: var(--font-primary--family);
+  color: var(--color-background);
+  background-color: var(--color-foreground);
+  border: 1px solid var(--color-foreground);
+  border-radius: var(--style-border-radius-inputs);
+  letter-spacing: normal;
+  filter: none;
+}
+
+#pc--optOutFormContainer .pc--opt-out-form-container .pc--opt-out-form-button:hover:not(:disabled) {
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+}

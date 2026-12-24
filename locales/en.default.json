@@ -1,4 +1,11 @@
 {
+  "account_area": {
+    "title": "My account",
+    "log_in": "Log in",
+    "my_orders": "My orders",
+    "profile": "Profile",
+    "log_out": "Log out"
+  },
   "404": {
     "title": "404",
     "not_found": "Page not found.",
@@ -7,28 +14,50 @@
   "blog": {
     "article_comments": "Comments",
     "article_metadata_html": "{{ date }} by {{ author }}",
+    "all_topics": "All",
+    "by_author": "By {{ author }}",
+    "no_stories": "No stories found.",
+    "read_more": "Read more",
+    "topics": "Topics",
     "comment_form_body": "Comment",
     "comment_form_email": "Email",
     "comment_form_name": "Name",
     "comment_form_submit": "Post",
     "comment_form_title": "Add a comment"
   },
+  "bundle": {
+    "bought_separately": "Bought separately {{ compare_at_price }} – you save {{ saving }} ({{ percent }}%)"
+  },
   "cart": {
-    "checkout": "Checkout",
+    "checkout": "Secure checkout",
     "title": "Cart",
     "update": "Update",
-    "remove": "Remove"
+    "remove": "Remove",
+    "terms_label_html": "I have read and agree to the <a href=\"{{ url }}\" target=\"_blank\" rel=\"noopener\">Terms of service</a>.",
+    "terms_error": "Please confirm you agree to the Terms of service before checking out."
   },
   "customers": {
+    "account_terms": {
+      "notice_html": "By creating an account you agree to the Riders Club {{ terms_link }}",
+      "link": "Terms"
+    },
     "login": {
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
       "title": "Login"
+    },
+    "returns": {
+      "start": "Start a return"
     }
   },
   "collections": {
     "title": "Collections"
+  },
+  "footer": {
+    "copyright_html": "&copy; {{ year }} {{ name }} &middot; All rights reserved.",
+    "privacy_choices": "Your Privacy Choices",
+    "privacy_policy": "Privacy policy"
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -37,16 +66,63 @@
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this gift card at checkout"
   },
+  "guides": {
+    "menu_label": "Guides"
+  },
+  "kit": {
+    "intro": "Choose a board and size, add our ski wax and save on both. Add a gift card if you like.",
+    "board": "Choose your board",
+    "board_label": "Board",
+    "board_placeholder": "Select a board",
+    "board_sold_out": "sold out",
+    "size": "Choose your size",
+    "sold_out": "sold out",
+    "wax": "Ski wax (included)",
+    "wax_sold_out": "The wax is sold out, so this kit can't be ordered right now.",
+    "wax_unavailable": "The wax for this kit isn't available right now.",
+    "gift_card": "Gift card (optional)",
+    "no_gift_card": "No gift card",
+    "summary": "Your kit",
+    "summary_board": "Board",
+    "summary_gift_card": "Gift card",
+    "saving": "Kit saving ({{ percent }}% off board and wax)",
+    "gift_card_note": "The gift card is added at full price and isn't part of the saving.",
+    "total": "Total",
+    "add_to_cart": "Add kit to cart",
+    "adding": "Adding…",
+    "error": "We couldn't add your kit to the cart. Please try again."
+  },
   "password": {
     "title": "This shop is private",
     "password": "Password",
     "enter": "Enter"
   },
+  "product": {
+    "zip_checker": {
+      "heading": "Do we deliver to you?",
+      "placeholder": "ZIP code",
+      "check": "Check",
+      "invalid": "Please enter a 5-digit US ZIP code",
+      "deliverable": "Good news, we deliver to {{ zip }}",
+      "not_deliverable": "Sorry, we don't deliver to {{ zip }} yet",
+      "unavailable": "We couldn't check this ZIP code right now. Please try again later."
+    }
+  },
+  "pro_picks": {
+    "login_message": "These boards are for logged-in customers.",
+    "login_link": "Log in to see Pro Picks"
+  },
+  "products": {
+    "coming_soon_december": "Coming soon - December"
+  },
   "search": {
     "title": "Search",
     "placeholder": "Search articles, pages, or products",
     "submit": "Search",
+    "label": "Search",
+    "header_placeholder": "Search the shop",
     "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "results_for_html": "{{ count }} results found for {{ terms }}",
+    "results_for_guest_html": "Results for {{ terms }}"
   }
 }

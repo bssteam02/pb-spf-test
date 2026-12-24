@@ -1,12 +1,30 @@
 <footer>
   <div class="footer__copyright">
-    &copy; 2026 PB Test Store &middot; All rights reserved.
+    {%- assign current_year = 'now' | date: '%Y' -%}
+    {%- assign store_name = shop.name | escape -%}
+    {{ 'footer.copyright_html' | t: year: current_year, name: store_name }}
   </div>
 
   <div class="footer__links">
+    {%- assign privacy_choices_url = '/pages/data-sharing-opt-out' -%}
     {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
+      {%- unless link.url == privacy_choices_url -%}
+        {% if link.url == routes.account_login_url or link.url == routes.account_url %}
+          <div class="footer__account">
+            {{ link.title | link_to: link.url }}
+            {% render 'account-terms-notice' %}
+          </div>
+        {% else %}
+          {{ link.title | link_to: link.url }}
+        {% endif %}
+      {%- endunless -%}
     {% endfor %}
+
+    <a href="{{ routes.account_url }}">{{ 'customers.returns.start' | t }}</a>
+    {{ 'footer.privacy_choices' | t | link_to: privacy_choices_url }}
+    {% if shop.privacy_policy != blank %}
+      {{ 'footer.privacy_policy' | t | link_to: shop.privacy_policy.url }}
+    {% endif %}
   </div>
 
   <div class="footer__payment">
@@ -21,6 +39,8 @@
 {% stylesheet %}
   footer {
     display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     justify-content: space-between;
     margin-top: 2rem;
   }
@@ -31,7 +51,20 @@
   footer .footer__links,
   footer .footer__payment {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
+  }
+  footer .footer__links {
+    align-items: flex-start;
+  }
+  footer .footer__links a {
+    white-space: nowrap;
+  }
+  footer .footer__account {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 16rem;
   }
 {% endstylesheet %}
 
@@ -42,7 +75,8 @@
     {
       "type": "link_list",
       "id": "menu",
-      "label": "t:labels.menu"
+      "label": "t:labels.menu",
+      "default": "footer"
     },
     {
       "type": "checkbox",

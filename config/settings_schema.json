@@ -54,6 +54,17 @@
     ]
   },
   {
+    "name": "t:general.customer_accounts",
+    "settings": [
+      {
+        "type": "page",
+        "id": "account_terms_page",
+        "label": "t:labels.account_terms_page",
+        "info": "t:labels.account_terms_page_info"
+      }
+    ]
+  },
+  {
     "name": "t:general.colors",
     "settings": [
       {
