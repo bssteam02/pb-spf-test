@@ -72,6 +72,49 @@
   >
 {%- endif -%}
 
+{%- if request.page_type == 'index' -%}
+  {%- liquid
+    if settings.search_logo != blank
+      assign organization_logo = settings.search_logo | image_url: width: 600
+    else
+      assign organization_logo = 'pb-snow-logo.png' | file_url
+    endif
+  -%}
+  {%- capture organization_logo_url -%}
+    {% render 'https-url', url: organization_logo %}
+  {%- endcapture -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | append: routes.root_url | json }},
+      "logo": {{ organization_logo_url | strip | json }}
+    }
+  </script>
+{%- endif -%}
+
+{%- if settings.favicon != blank -%}
+  {%- assign favicon_source = settings.favicon | image_url: width: 192, height: 192, crop: 'center' -%}
+  {%- assign apple_touch_icon_source = settings.favicon | image_url: width: 180, height: 180, crop: 'center' -%}
+  {%- capture favicon_url -%}
+    {% render 'https-url', url: favicon_source %}
+  {%- endcapture -%}
+  {%- capture apple_touch_icon_url -%}
+    {% render 'https-url', url: apple_touch_icon_source %}
+  {%- endcapture -%}
+  <link
+    rel="icon"
+    sizes="192x192"
+    href="{{ favicon_url | strip | escape }}"
+  >
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="{{ apple_touch_icon_url | strip | escape }}"
+  >
+{%- endif -%}
+
 <meta
   name="twitter:card"
   content="summary_large_image"
