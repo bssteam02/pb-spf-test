@@ -28,6 +28,7 @@
     "promo_tile": "Promo tile",
     "row": "Row",
     "search": "Search",
+    "search_and_icon": "Search engines and site icon",
     "secondary": "Secondary",
     "section": "Section",
     "settings": "Settings",
@@ -61,16 +62,20 @@
     "layout_direction": "Layout direction",
     "menu": "Menu",
     "customer_account_menu": "Customer account menu",
+    "favicon": "Site icon (favicon)",
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
     "promo_position": "Position in grid",
+    "search_logo": "Logo for search engines",
     "show_payment_icons": "Show payment icons",
     "text_style": "Text style",
     "text": "Text"
   },
   "info": {
-    "promo_position": "Shown on page 1 only. 3 places the tile after the first two products."
+    "favicon": "Must be square. Google shows it beside the shop name in search results. 48 px or larger works best.",
+    "promo_position": "Shown on page 1 only. 3 places the tile after the first two products.",
+    "search_logo": "Shown to search engines as the shop's logo. At least 112 x 112 px. If empty, the store file pb-snow-logo.png is used."
   },
   "options": {
     "alignment": {
