@@ -1,0 +1,9 @@
+{%- liquid
+  assign https_url = url | remove: 'https:' | remove: 'http:'
+  assign url_start = https_url | slice: 0, 2
+  if url_start == '//'
+    echo https_url | prepend: 'https:'
+  else
+    echo https_url | prepend: shop.url
+  endif
+-%}

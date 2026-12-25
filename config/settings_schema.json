@@ -90,5 +90,22 @@
         "default": 4
       }
     ]
+  },
+  {
+    "name": "t:general.search_and_icon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "search_logo",
+        "label": "t:labels.search_logo",
+        "info": "t:info.search_logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:labels.favicon",
+        "info": "t:info.favicon"
+      }
+    ]
   }
 ]
