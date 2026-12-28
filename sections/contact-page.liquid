@@ -1,0 +1,17 @@
+{% comment %}
+  This section is used in the Contact page template (page.contact) to render
+  the page title, a short reply-time line, and the page content.
+{% endcomment %}
+
+<h1>{{ page.title }}</h1>
+
+<p>PB-1081 QA - We reply within 1 business day.</p>
+
+{{ page.content }}
+
+{% schema %}
+{
+  "name": "t:general.page",
+  "settings": []
+}
+{% endschema %}
